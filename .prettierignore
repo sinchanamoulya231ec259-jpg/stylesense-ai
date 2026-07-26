@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+build
+dist
+package-lock.json
+*.lock
+apps/api/.venv
+apps/api/__pycache__

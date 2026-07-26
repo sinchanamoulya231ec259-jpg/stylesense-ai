@@ -1,0 +1,25 @@
+{
+  "name": "stylesense-ai",
+  "version": "0.0.0",
+  "private": true,
+  "description": "StyleSense AI — AI-powered personal fashion stylist. Monorepo root.",
+  "workspaces": [
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=apps/web",
+    "build:web": "npm run build --workspace=apps/web",
+    "lint:web": "npm run lint --workspace=apps/web",
+    "format": "prettier --write \"apps/web/src/**/*.{ts,tsx,css,md}\" \"*.md\"",
+    "format:check": "prettier --check \"apps/web/src/**/*.{ts,tsx,css,md}\" \"*.md\""
+  },
+  "devDependencies": {
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.4.2",
+    "prettier-plugin-tailwindcss": "^0.8.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,50 @@
+# --- Node / Next.js (apps/web, packages/*) ---------------------------------
+node_modules/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+
+# --- Python / FastAPI (apps/api) --------------------------------------------
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Environment files -------------------------------------------------------
+# Ignore all real env files (they hold secrets in later sprints)...
+.env
+.env.local
+.env.*.local
+apps/web/.env.local
+apps/api/.env
+# ...but always keep the committed, documented examples.
+!.env.example
+!apps/web/.env.example
+!apps/api/.env.example
+
+# --- Supabase local dev -----------------------------------------------------
+supabase/.branches/
+supabase/.temp/
+supabase/.env.keys
+
+# --- Docker ------------------------------------------------------------------
+# Named volume data if ever bind-mounted locally for inspection.
+.docker-data/
+
+# --- Editors / OS -------------------------------------------------------------
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# --- Logs ---------------------------------------------------------------------
+*.log
+npm-debug.log*

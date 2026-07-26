@@ -1,0 +1,8 @@
+{
+  "name": "@stylesense/shared-types",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Generated TypeScript types shared between apps/web and apps/api. Empty until Sprint 4.",
+  "main": "index.ts",
+  "types": "index.ts"
+}

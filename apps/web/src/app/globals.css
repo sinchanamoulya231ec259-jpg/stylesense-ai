@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+ * Raw palette (spec §13). These six hex values are the only saturated-ish
+ * colors in the entire system besides success/warning/danger. Nothing in
+ * component code should reference these directly — always go through the
+ * semantic tokens below, so a future palette change is a one-file edit.
+ * ------------------------------------------------------------------------- */
+:root {
+  --color-ink: #15171b;
+  --color-slate: #5c6169;
+  --color-paper: #fafaf9;
+  --color-mist: #ededea;
+  --color-line: #dcddd9;
+  --color-viridian: #12594a;
+  --color-viridian-light: #3e8f79; /* dark-mode accent, per spec §13 */
+
+  --color-success: #2e6b4f;
+  --color-warning: #8a6a1f;
+  --color-danger: #8b2f2a;
+}
+
+/* ---------------------------------------------------------------------------
+ * Semantic tokens. Components use these (background, foreground, accent...),
+ * never the raw palette above. Light mode is the default; dark mode is
+ * derived from it, not designed independently (spec §13: "design light-first
+ * and derive dark").
+ * ------------------------------------------------------------------------- */
+:root {
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --surface: var(--color-mist);
+  --border: var(--color-line);
+  --muted-foreground: var(--color-slate);
+  --accent: var(--color-viridian);
+  --accent-foreground: var(--color-paper);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: var(--color-ink);
+    --foreground: var(--color-paper);
+    --surface: #1d2026;
+    --border: #2a2d33;
+    --muted-foreground: #9ba0a8;
+    --accent: var(--color-viridian-light);
+    --accent-foreground: var(--color-ink);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Tailwind v4 theme wiring. Each namespace below auto-generates matching
+ * utilities: colors become background/text/border classes, fonts become
+ * font-family classes, text tokens become size+line-height+tracking
+ * classes, radius tokens become rounded classes, and the animate token
+ * becomes an animate class.
+ * ------------------------------------------------------------------------- */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-danger: var(--color-danger);
+
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Type scale — spec §14.1. Tailwind v4 pairs a font-size utility with its
+     line-height and letter-spacing via the --text-*--line-height and
+     --text-*--letter-spacing companion keys. */
+  --text-display-xl: 3.5rem;
+  --text-display-xl--line-height: 3.75rem;
+  --text-display-xl--letter-spacing: -0.02em;
+
+  --text-display-l: 2.5rem;
+  --text-display-l--line-height: 2.75rem;
+  --text-display-l--letter-spacing: -0.015em;
+
+  --text-heading-m: 1.75rem;
+  --text-heading-m--line-height: 2.125rem;
+
+  --text-heading-s: 1.25rem;
+  --text-heading-s--line-height: 1.75rem;
+
+  --text-body-l: 1.0625rem;
+  --text-body-l--line-height: 1.75rem;
+
+  --text-body-m: 0.9375rem;
+  --text-body-m--line-height: 1.5rem;
+
+  --text-body-s: 0.8125rem;
+  --text-body-s--line-height: 1.25rem;
+
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-label--letter-spacing: 0.08em;
+
+  --text-data-l: 1.5rem;
+  --text-data-l--line-height: 1.75rem;
+
+  --text-data-m: 0.9375rem;
+  --text-data-m--line-height: 1.25rem;
+
+  /* Radius — spec §12.2: 4px controls, 12px cards, 0 on images. */
+  --radius-control: 4px;
+  --radius-card: 0.75rem;
+
+  /* The single page-load motion moment — spec §12.3. */
+  --animate-stagger-in: stagger-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Base layer
+ * ------------------------------------------------------------------------- */
+html {
+  color-scheme: light dark;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+/* Visible keyboard focus everywhere, never suppressed (spec §12.5). */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-foreground);
+}
+
+/* Global reduced-motion guarantee: covers every animation/transition in the
+   app, not just the hero's stagger-in, so no future component can
+   accidentally reintroduce motion for users who've asked to avoid it. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

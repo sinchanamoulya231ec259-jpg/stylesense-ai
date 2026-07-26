@@ -1,0 +1,38 @@
+digraph StyleSenseAI {
+  rankdir=LR;
+  bgcolor="#FAFAF9";
+  fontname="Helvetica";
+  node [fontname="Helvetica", fontsize=11, style="filled,rounded", shape=box, penwidth=1];
+  edge [fontname="Helvetica", fontsize=9, color="#5C6169", fontcolor="#5C6169"];
+
+  subgraph cluster_client {
+    label="Browser";
+    style=filled; color="#DCDDD9"; fillcolor="#FAFAF9"; fontcolor="#15171B";
+    Web [label="Next.js\n(App Router)", fillcolor="#EDEAE2", color="#DCDDD9", fontcolor="#15171B"];
+  }
+
+  subgraph cluster_api {
+    label="FastAPI backend";
+    style=filled; color="#DCDDD9"; fillcolor="#FAFAF9"; fontcolor="#15171B";
+    Routes [label="Routes\n(thin, no logic)", fillcolor="#EDEAE2", color="#DCDDD9", fontcolor="#15171B"];
+    Intent [label="Intent Parser\n(LLM or fallback)", fillcolor="#EDEAE2", color="#DCDDD9", fontcolor="#15171B"];
+    Assembly [label="Assembly Engine\n(deterministic scoring)", fillcolor="#12594A", fontcolor="#FAFAF9", color="#12594A"];
+    Stylist [label="Rationale Generator\n(LLM or fallback)", fillcolor="#EDEAE2", color="#DCDDD9", fontcolor="#15171B"];
+  }
+
+  DB [label="Postgres\n(products, brands,\ncategories)", shape=cylinder, fillcolor="#EDEAE2", color="#DCDDD9", fontcolor="#15171B"];
+  LLM [label="OpenAI\n(optional)", shape=box, style="filled,rounded,dashed", fillcolor="#FAFAF9", color="#5C6169", fontcolor="#5C6169"];
+
+  Web -> Routes [label="  HTTP/JSON"];
+  Routes -> Intent [label="  prompt"];
+  Intent -> Assembly [label="  structured brief"];
+  Assembly -> DB [label="  candidate query", dir=both];
+  Assembly -> Stylist [label="  scored outfits"];
+  Stylist -> Routes [label="  outfits + rationale"];
+  Routes -> Web [label="  outfits + rationale"];
+
+  Intent -> LLM [style=dashed, label="  parse (optional)"];
+  Stylist -> LLM [style=dashed, label="  rationale (optional)"];
+
+  { rank=same; Intent; Assembly; Stylist; }
+}
