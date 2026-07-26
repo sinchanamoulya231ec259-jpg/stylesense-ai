@@ -26,10 +26,10 @@ RUN groupadd --system app && useradd --system --gid app --no-create-home app
 
 COPY --from=deps /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
 COPY --from=deps /usr/local/bin /usr/local/bin
-
 COPY app ./app
+COPY alembic ./alembic
+COPY alembic.ini ./
 COPY pyproject.toml ./
-
 RUN chown -R app:app /app
 USER app
 
